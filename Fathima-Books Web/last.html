@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fathima Books.com</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <style>
+        
+        :root {
+            --ink: #111111;
+            --ink-soft: #2b2b2b;
+            --paper: #000000;
+            --paper-dim: #ececE6;
+            --line: #d4d1c8;
+            --grey: #6f6c64;
+            --white: #ffffff;
+            --radius: 2px;
+            --maxw: 1120px;
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --border-color: #000000;
+            --success-green: #25D366;
+            --header-h: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(247, 246, 242, 0.55);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: var(--maxw);
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 21px;
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .brand span {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--grey);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 10px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        @media (max-width: 860px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                color: white;
+                background: #999677;
+                box-shadow: 0 8px 16px rgb(219, 218, 218);
+                border-bottom: 1px rgb(0, 0, 0);
+                flex-direction: column;
+                padding: 16px 28px;
+                gap: 16px;
+                display: none;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-cta {
+                display: none;
+            }
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        /* Hero Section (brand + search) */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 56px 2rem 60px;
+            border-bottom: 2px solid var(--border-color);
+            scroll-margin-top: var(--header-h);
+        }
+
+        .hero .brand,
+        .hero .search-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Blob cursor background — follows the pointer inside the hero */
+        .blob-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .blob-main {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+            user-select: none;
+            cursor: default;
+        }
+
+        .blob {
+            position: absolute;
+            top: 0;
+            left: 0;
+            will-change: transform;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .blob .inner-dot {
+            position: absolute;
+        }
+
+        /* gentle idle drift so the blobs feel alive even before the pointer moves */
+        .blob-1 { animation: blobDrift1 18s ease-in-out infinite; }
+        .blob-2 { animation: blobDrift2 22s ease-in-out infinite; }
+        .blob-3 { animation: blobDrift3 26s ease-in-out infinite; }
+
+        @keyframes blobDrift1 {
+            0%, 100% { margin: 0 0 0 0; }
+            50% { margin: -18px 0 0 14px; }
+        }
+        @keyframes blobDrift2 {
+            0%, 100% { margin: 0 0 0 0; }
+            50% { margin: 16px 0 0 -20px; }
+        }
+        @keyframes blobDrift3 {
+            0%, 100% { margin: 0 0 0 0; }
+            50% { margin: -12px 0 0 -14px; }
+        }
+
+        @media (max-width: 480px) {
+            .blob-container { display: none; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero brand wordmark (overrides base .brand only inside hero) */
+        .hero .brand {
+            display: inline-block;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 52px;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .hero .brand span {
+            font-style: italic;
+            font-weight: 500;
+            color: var(--grey);
+        }
+
+        /* Search Bar */
+        .search-container {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 26px;
+            border: 1.5px solid #e2e0d8;
+            border-radius: 999px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            background-color: #fbfaf7;
+            color: var(--text-color);
+            box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .search-input::placeholder {
+            color: #9c998f;
+            font-weight: 400;
+        }
+
+        .search-input:hover {
+            border-color: #cfccc0;
+        }
+
+        .search-input:focus {
+            background-color: var(--white);
+            border-color: var(--ink);
+            box-shadow: 0 10px 30px rgba(17, 17, 17, 0.12);
+            transform: translateY(-1px);
+        }
+
+        /* Book Grid Container */
+        .shop-container {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 280px);
+            gap: 3rem;
+            justify-content: center;
+        }
+
+        @media (max-width: 960px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 280px));
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .grid {
+                grid-template-columns: minmax(0, 420px);
+                gap: 2rem;
+            }
+        }
+
+        /* Individual Book Card */
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* Book Image — full cover shown, no cropping, no visible box */
+        .book-image {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+            object-position: center;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover .book-image {
+            transform: scale(1.10);
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
+        }
+
+        .book-author {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--grey);
+            margin-bottom: 1rem;
+        }
+
+        .book-price {
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', Arial Black;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* WhatsApp Button */
+        .wa-btn {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            border: 2px solid var(--border-color);
+            padding: 1rem;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+            margin-bottom: 0;
+        }
+
+        .wa-btn:hover {
+            background-color: #25D366;
+            color: #000000;
+        }
+
+        .wa-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Add to Cart Button */
+        .add-btn {
+            background-color: transparent;
+            color: black;
+            border: 2px solid var(--border-color);
+            padding: 0.8rem;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            order: 2;
+            margin-top: 0;
+        }
+
+        .add-btn:hover {
+            background-color: #ebd407;
+            color: black;
+        }
+
+        .add-btn.added {
+            background-color: #e98c00;
+            color: #ffffff;
+        }
+
+        .add-btn.added::after {
+            content: " ✓";
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem 3.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .footer-credit-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-soft);
+            margin-bottom: 2rem;
+        }
+
+        /* StarBorder — animated glowing border badge */
+        .star-border-container {
+            display: inline-block;
+            position: relative;
+            border-radius: 999px;
+            overflow: hidden;
+            padding: 1px 0;
+        }
+
+        .border-gradient-bottom {
+            position: absolute;
+            width: 300%;
+            height: 50%;
+            opacity: 0.65;
+            bottom: -12px;
+            right: -250%;
+            border-radius: 50%;
+            animation: star-movement-bottom linear infinite alternate;
+            z-index: 0;
+        }
+
+        .border-gradient-top {
+            position: absolute;
+            opacity: 0.65;
+            width: 300%;
+            height: 50%;
+            top: -12px;
+            left: -250%;
+            border-radius: 50%;
+            animation: star-movement-top linear infinite alternate;
+            z-index: 0;
+        }
+
+        .star-border-container .inner-content {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--white);
+            color: var(--ink);
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            text-align: center;
+            padding: 14px 30px;
+            border-radius: 999px;
+            z-index: 1;
+        }
+
+        /* Minimal ambient shine sweeping across the badge */
+        .star-border-container .inner-content::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                100deg,
+                transparent 30%,
+                rgba(118, 95, 201, 0.28) 48%,
+                rgba(111, 95, 201, 0.658) 52%,
+                transparent 70%
+            );
+            background-size: 250% 100%;
+            background-position: 130% 0;
+            animation: credit-shine 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes credit-shine {
+            0%, 55% { background-position: 130% 0; }
+            100% { background-position: -30% 0; }
+        }
+
+        /* Molten-gold engraving — the text itself is lit by a moving
+           gradient, like metal catching light, and the whole badge
+           breathes with a slow glow pulse. No settled "done" state —
+           it's alive the entire time it's on screen. */
+        .star-border-container.is-visible .inner-content {
+            animation: credit-breathe 3.4s ease-in-out infinite;
+        }
+
+        @keyframes credit-breathe {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(201, 163, 95, 0);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(201, 163, 95, 0.5);
+                transform: scale(1.018);
+            }
+        }
+
+        #creditText {
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(
+                100deg,
+                #9d55ee 0%,
+                #5d47d8 22%,
+                #7f3ac0 45%,
+                #321c80 68%,
+                #8f68b3 100%
+            );
+            background-size: 240% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .star-border-container.is-visible #creditText {
+            animation: credit-shimmer 3.4s linear infinite;
+        }
+
+        @keyframes credit-shimmer {
+            0%   { background-position: 220% 0; }
+            100% { background-position: -220% 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .star-border-container .inner-content {
+                animation: none;
+            }
+            #creditText {
+                animation: none;
+                background: none;
+                -webkit-text-fill-color: currentColor;
+                color: var(--ink);
+            }
+            .star-border-container .inner-content::after {
+                animation: none;
+                display: none;
+            }
+        }
+
+        @keyframes star-movement-bottom {
+            0% { transform: translate(0%, 0%); opacity: 1; }
+            100% { transform: translate(-100%, 0%); opacity: 0; }
+        }
+
+        @keyframes star-movement-top {
+            0% { transform: translate(0%, 0%); opacity: 1; }
+            100% { transform: translate(100%, 0%); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            footer { padding: 3.5rem 1.25rem 2.5rem; }
+            .star-border-container .inner-content { padding: 12px 22px; font-size: 0.9rem; }
+        }
+
+        /* Order Bar */
+        .order-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 99;
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            transform: translateY(120%);
+            transition: transform 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .order-bar.visible {
+            transform: translateY(0);
+        }
+
+        .order-bar .count {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .order-bar .btn-order {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--bg-color);
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .order-bar .btn-order:hover {
+            background-color: var(--success-green);
+            border-color: var(--success-green);
+            color: var(--white);
+        }
+
+        .order-bar .clear-btn {
+            background: none;
+            border: none;
+            color: var(--bg-color);
+            opacity: 0.7;
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .order-bar .clear-btn:hover {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .order-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0.9rem 1.1rem;
+                gap: 0.6rem;
+            }
+            .order-bar .count {
+                text-align: center;
+            }
+            .order-bar .btn-order {
+                text-align: center;
+                width: 100%;
+            }
+            .order-bar .clear-btn {
+                width: 100%;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero { padding: 44px 1.5rem 48px; }
+            .hero .brand { font-size: 40px; }
+            .shop-container { padding: 3.5rem 6%; }
+            .book-image { height: 380px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav { padding: 14px 16px; }
+            .wrap { padding: 0 18px; }
+            .hero { padding: 36px 1.1rem 40px; }
+            .hero .brand { font-size: 32px; margin-bottom: 8px; }
+            .hero h1 { font-size: 1.9rem; letter-spacing: 1px; }
+            .hero p { font-size: 0.95rem; }
+            .search-input { padding: 14px 20px; font-size: 14px; }
+            .shop-container { padding: 2.5rem 5%; }
+            section { padding: 48px 0; }
+            section h2 { font-size: 26px; }
+            .book-image { height: 320px; }
+            .book-title { font-size: 1.35rem; }
+            .contact-grid { gap: 32px; }
+        }
+
+        /* Section Styling */
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section {
+            padding: 96px 0;
+            border-top: 1px solid var(--line);
+            scroll-margin-top: var(--header-h);
+        }
+
+        section:first-of-type {
+            border-top: none;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--grey);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        section h2 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 34px;
+            max-width: 20ch;
+            margin-bottom: 0.4em;
+        }
+
+        section h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            margin-bottom: 0.4em;
+        }
+
+        section p {
+            margin: 0 0 1em 0;
+            color: var(--ink-soft);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+
+        .section-head p {
+            max-width: 42ch;
+            margin: 0;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+            margin-top: 44px;
+        }
+
+        .step-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--grey);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .steps > div {
+            border-left: 1px solid var(--line);
+            padding-left: 22px;
+        }
+
+        /* Why Grid */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+            margin-top: 44px;
+        }
+
+        .why-grid .why-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 38px;
+            color: var(--line);
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* Community */
+        .community {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .community .eyebrow {
+            color: #b9b6ad;
+        }
+
+        .community h2 {
+            color: var(--white);
+        }
+
+        .community p {
+            color: #c9c7bf;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 56px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--grey);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--ink);
+            border-radius: var(--radius);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--ink);
+            outline-offset: 1px;
+        }
+
+        .form-note {
+            font-size: 13px;
+            color: var(--grey);
+        }
+
+        @media (max-width: 860px) {
+            .steps, .why-grid, .community-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 64px 0;
+            }
+        }
+
+        /* Scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-stagger.is-visible {
+            transition-delay: var(--reveal-delay, 0s);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav">
+            <img src="Logo.png" alt="FathimaBookLogo" width="100PX">
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#catalog">Shelf</a></li>
+                <li><a href="#order">How it works</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a class="btn-order" href="https://wa.me/94770807787?text=Hello%20Fathima%20Books%2C%20I%27d%20like%20to%20ask%20about%20a%20book." target="_blank" rel="noopener" style="background-color: var(--text-color); color: var(--white); border: 2px solid var(--text-color); padding: 0.8rem 1.2rem; text-decoration: none; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease;">Order on WhatsApp</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="blob-container" id="heroBlobContainer">
+            <svg style="position:absolute;width:0;height:0;">
+                <filter id="heroBlobFilter">
+                    <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="26" />
+                    <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -10" />
+                </filter>
+            </svg>
+            <div class="blob-main" id="heroBlobMain" style="filter:url(#heroBlobFilter);">
+                <div class="blob blob-1" style="width:220px;height:220px;background:#d4b57a;opacity:0.35;">
+                    <div class="inner-dot" style="width:70px;height:70px;top:75px;left:75px;background:rgba(255,255,255,0.85);border-radius:50%;"></div>
+                </div>
+                <div class="blob blob-2" style="width:260px;height:260px;background:#a9a69c;opacity:0.30;">
+                    <div class="inner-dot" style="width:80px;height:80px;top:90px;left:90px;background:rgba(255,255,255,0.85);border-radius:50%;"></div>
+                </div>
+                <div class="blob blob-3" style="width:180px;height:180px;background:#cabf9e;opacity:0.35;">
+                    <div class="inner-dot" style="width:60px;height:60px;top:60px;left:60px;background:rgba(255,255,255,0.85);border-radius:50%;"></div>
+                </div>
+            </div>
+        </div>
+        <a href="#home" class="brand">Fathima <span>Books</span></a>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for a book...">
+        </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow">On the shelf now</span>
+                    <h2>A small stock, chosen on purpose.</h2>
+                </div>
+            </div>
+            <div class="grid" id="book-grid"></div>
+        </div>
+    </section>
+
+    <!-- HOW ORDERING WORKS -->
+    <section id="order">
+        <div class="wrap">
+            <span class="eyebrow reveal">How ordering works</span>
+            <h2 class="reveal" style="font-size:34px;max-width:22ch;">A quieter way to buy books, one message at a time.</h2>
+            <div class="steps">
+                <div class="step reveal reveal-stagger" style="--reveal-delay:0s;">
+                    <span class="step-num">01</span>
+                    <h3>Browse the shelf</h3>
+                    <p>Look through what's currently in stock below, from new releases to secondhand finds.</p>
+                </div>
+                <div class="step reveal reveal-stagger" style="--reveal-delay:0.12s;">
+                    <span class="step-num">02</span>
+                    <h3>Add to your list</h3>
+                    <p>Tap "Add" on anything you want. Your list builds quietly at the bottom of the page.</p>
+                </div>
+                <div class="step reveal reveal-stagger" style="--reveal-delay:0.24s;">
+                    <span class="step-num">03</span>
+                    <h3>Send it on WhatsApp</h3>
+                    <p>One tap sends your list as a message. We confirm price, condition and delivery from there.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY WHATSAPP -->
+    <section id="why">
+        <div class="wrap">
+            <span class="eyebrow reveal">Why we sell this way</span>
+            <h2 class="reveal" style="font-size:34px;max-width:26ch;">Fewer clicks, more actual conversation about books.</h2>
+            <div class="why-grid">
+                <div class="reveal reveal-stagger" style="--reveal-delay:0s;">
+                    <span class="why-num">01</span>
+                    <h3>Honest availability</h3>
+                    <p>Secondhand stock changes daily. Chat tells you what's actually on the shelf right now, not what a system forgot to update.</p>
+                </div>
+                <div class="reveal reveal-stagger" style="--reveal-delay:0.12s;">
+                    <span class="why-num">02</span>
+                    <h3>Real recommendations</h3>
+                    <p>Tell us what you last enjoyed and we'll point you to something close by — a thing no filter menu does well.</p>
+                </div>
+                <div class="reveal reveal-stagger" style="--reveal-delay:0.24s;">
+                    <span class="why-num">03</span>
+                    <h3>Delivery that fits you</h3>
+                    <p>Courier, meet-up, or hold at the counter — arranged in the same message as the order itself.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="community">
+        <div class="wrap community-grid">
+            <div class="reveal">
+                <span class="eyebrow">WhatsApp community</span>
+                <h2>Join the Fathima reading list for new arrivals first.</h2>
+                <p>New stock, restocks of favourites, and the occasional secondhand haul get posted here before anywhere else. Chat is for orders; the community is just for updates.</p>
+                <div class="hero-ctas">
+                    <a class="btn-order" href="https://wa.me/94770807787?text=Hello%20Fathima%20Books%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" style="background-color: var(--white); color: var(--ink); border: 2px solid var(--white); padding: 0.8rem 1.2rem; text-decoration: none; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease;">Chat on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="wrap contact-grid">
+            <div class="reveal">
+                <span class="eyebrow">Let's talk</span>
+                <h2 style="font-size:32px;">Ask about a book, or send a request.</h2>
+                <p>Fill this in and it opens straight in WhatsApp with your details ready to send — nothing is stored on this page.</p>
+                <p class="form-note">+94 77 080 7787 · AKM Road, Eravur, Batticaloa</p>
+            </div>
+            <form id="enquiryForm" class="reveal">
+                <div class="field">
+                    <label for="name">Your name</label>
+                    <input id="name" type="text" placeholder="e.g. Sabry" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Phone or email</label>
+                    <input id="phone" type="text" placeholder="e.g. 077 080 7787">
+                </div>
+                
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Any details — quantity, condition preference, delivery area..."></textarea>
+                </div>
+                <button type="submit" class="btn-order" style="justify-content:center; background-color: var(--text-color); color: var(--white); border: 2px solid var(--text-color); padding: 0.8rem 1.2rem; text-decoration: none; text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; width: 100%;">Send enquiry on WhatsApp</button>
+                <p class="form-note">Your message will open in WhatsApp.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer id="siteFooter">
+        <p class="footer-credit-label">&copy; 2026 Fathima Books. All rights reserved.</p>
+
+        <div class="star-border-container reveal" style="--star-color:#6d4eb8;">
+            <div class="border-gradient-bottom" style="background: radial-gradient(circle, #481091, transparent 10%); animation-duration: 5s;"></div>
+            <div class="border-gradient-top" style="background: radial-gradient(circle, #5100e9, transparent 10%); animation-duration: 5s;"></div>
+            <div class="inner-content">
+                <span id="creditText">© Created by Imaam:)</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="order-bar" id="orderBar">
+        <span class="count" id="orderCount">0 books selected</span>
+        <a class="btn-order" id="sendOrderBtn" href="#" target="_blank">Send order on WhatsApp</a>
+        <button class="clear-btn" id="clearOrderBtn">Clear list</button>
+    </div>
+
+    <script>
+        // --- MOBILE MENU ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // --- 1. SETUP YOUR WHATSAPP NUMBER HERE ---
+        const myWhatsAppNumber = "+94770807787"; 
+
+        // --- 2. ADD YOUR BOOKS HERE ---
+        const books = [
+            {
+                title: "ஸூஃபிக் கோட்பாடுகள் (Sufi Kotpaadugal)",
+                author:"AL-Kushairi",
+                price: "Rs.3440",
+                image: "https://www.seermai.com/admin/docs/products/full/sufi-kotpaadugal_FrontImage_372.jpg"
+            },
+            {
+                title: "இஸ்லாமியக் கண்ணோட்டத்தில் பெண்ணியம் (Islamiya Kannottatthil Penniyam)",
+                author: "Daniel Haqiqatjou",
+                price: "Rs.500",
+                image: "https://www.seermai.com/admin/docs/products/full/islamiya-kannottatthil-penniyam_FrontImage_755.jpg"
+            },
+            {
+                title: "The Meccan Shawl (மக்கத்துச் சால்வை)",
+                author: "S.L.M.Hanifa",
+                price: "Rs.1000",
+                image: "https://m.media-amazon.com/images/I/71ABFv+UqgL._SY522_.jpg?q=80&w=800&auto=format&fit=crop"
+            }
+        ];
+
+        // --- 3. RENDERING ENGINE ---
+        const gridElement = document.getElementById('book-grid');
+        const STORAGE_KEY = 'Fathima_order_list';
+        let order = [];
+        
+        // Load order from local storage
+        try { 
+            order = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; 
+        } catch(e) { 
+            order = []; 
+        }
+
+        const orderBar = document.getElementById('orderBar');
+        const orderCount = document.getElementById('orderCount');
+        const sendOrderBtn = document.getElementById('sendOrderBtn');
+        const clearOrderBtn = document.getElementById('clearOrderBtn');
+        const searchInput = document.getElementById('searchInput');
+
+        function saveOrder(){
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
+        }
+
+        function orderViaWhatsApp(title, price) {
+            const message = `Hello! I would like to order the book: "${title}" for ${price}. Is it still in stock?`;
+            const url = `https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function addToOrder(title) {
+            if (!order.includes(title)) {
+                order.push(title);
+                saveOrder();
+                syncButtons();
+                updateBar();
+            }
+        }
+
+        function removeFromOrder(title) {
+            const idx = order.indexOf(title);
+            if (idx !== -1) {
+                order.splice(idx, 1);
+                saveOrder();
+                syncButtons();
+                updateBar();
+            }
+        }
+
+        function syncButtons(){
+            document.querySelectorAll('.book-card').forEach(card => {
+                const title = card.dataset.title;
+                const btn = card.querySelector('.add-btn');
+                if(order.includes(title)){
+                    btn.classList.add('added');
+                    btn.textContent = 'Added';
+                } else {
+                    btn.classList.remove('added');
+                    btn.textContent = 'Add';
+                }
+            });
+        }
+
+        function updateBar(){
+            if(order.length === 0){
+                orderBar.classList.remove('visible');
+                return;
+            }
+            orderBar.classList.add('visible');
+            orderCount.textContent = order.length + (order.length === 1 ? ' book selected' : ' books selected');
+            const text = `Hello! I'd like to order:\n- ${order.join('\n- ')}\n\nPlease confirm price and delivery.`;
+            sendOrderBtn.href = `https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(text)}`;
+        }
+
+        // --- SCROLL REVEAL (declared early so renderBooks can use it) ---
+        let revealObserver = null;
+
+        // Generate the HTML for each book
+        function renderBooks(booksToRender = books) {
+            gridElement.innerHTML = '';
+            booksToRender.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card reveal';
+                card.dataset.title = book.title;
+                
+                card.innerHTML = `
+                    <img src="${book.image}" alt="${book.title}" class="book-image">
+                    <div class="book-info">
+                        <h2 class="book-title">${book.title}</h2>
+                        <p class="book-author">${book.author}</p>
+                        <p class="book-price">${book.price}</p>
+                        <button class="wa-btn" onclick="orderViaWhatsApp('${book.title}', '${book.price}')">
+                            <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+                            </svg>
+                            Order via WhatsApp
+                        </button>
+                        <button class="add-btn" data-title="${book.title}">Add</button>
+                    </div>
+                `;
+                gridElement.appendChild(card);
+                if (revealObserver) revealObserver.observe(card);
+
+                // Add event listener to the Add button
+                card.querySelector('.add-btn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const title = e.target.dataset.title;
+                    if (order.includes(title)) {
+                        removeFromOrder(title);
+                    } else {
+                        addToOrder(title);
+                    }
+                });
+            });
+
+            syncButtons();
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = books.filter(book => 
+                book.title.toLowerCase().includes(query) ||
+                book.author.toLowerCase().includes(query)
+            );
+            renderBooks(filtered);
+        });
+
+        // Clear order button
+        clearOrderBtn.addEventListener('click', () => {
+            order = [];
+            saveOrder();
+            syncButtons();
+            updateBar();
+        });
+
+        // Initial render
+        renderBooks();
+        updateBar();
+
+        // --- SCROLL REVEAL ---
+        (function initScrollReveal() {
+            const revealEls = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -60px 0px'
+            });
+            revealEls.forEach(el => revealObserver.observe(el));
+        })();
+
+        // --- BLOB CURSOR (reusable for hero + footer backgrounds) ---
+        function initBlobCursor(containerId, sectionEl) {
+            const container = document.getElementById(containerId);
+            if (!container || !sectionEl || typeof gsap === 'undefined') return;
+
+            const blobs = Array.from(container.querySelectorAll('.blob'));
+            const fastDuration = 0.5;
+            const slowDuration = 1.1;
+            const fastEase = 'power3.out';
+            const slowEase = 'power1.out';
+
+            // Start the trio near the center so they don't fly in from the corner on first load
+            const rect = sectionEl.getBoundingClientRect();
+            gsap.set(blobs, { x: rect.width / 2, y: rect.height / 2 });
+
+            function handleMove(e) {
+                const bounds = sectionEl.getBoundingClientRect();
+                const clientX = 'clientX' in e ? e.clientX : e.touches[0].clientX;
+                const clientY = 'clientY' in e ? e.clientY : e.touches[0].clientY;
+                const x = clientX - bounds.left;
+                const y = clientY - bounds.top;
+
+                blobs.forEach((el, i) => {
+                    const isLead = i === 0;
+                    gsap.to(el, {
+                        x,
+                        y,
+                        duration: isLead ? fastDuration : slowDuration,
+                        ease: isLead ? fastEase : slowEase
+                    });
+                });
+            }
+
+            sectionEl.addEventListener('mousemove', handleMove);
+            sectionEl.addEventListener('touchmove', handleMove, { passive: true });
+        }
+
+        initBlobCursor('heroBlobContainer', document.getElementById('home'));
+    </script>
+</body>
+</html>
